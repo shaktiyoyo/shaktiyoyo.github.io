@@ -1,0 +1,203 @@
+/*
+VOICE: soft, airy, feminine; lots of white space, calm lines (like the reference).
+IDEA: a gentle lifestyle journal — photo collage hero, rose condensed headings, tracked small caps notes.
+PICTURE: the person's own photos in a three-panel collage under a thin lowercase headline.
+COLOUR and TYPE: off-white #fafafa + white, warm grey ink, dusty rose #cfb3ad, charcoal footer; Bebas Neue / Jost 300 / Noto Sans TC 300.
+LAYOUT: centred 680px reading column, photo + notes split, full-bleed bands, dark footer.
+*/
+:root{color-scheme:light;--bg:#fafafa;--paper:#fff;--ink:#5b5552;--ink2:#2f2a28;--rose:#cfb3ad;--rose2:#b8948d;--blush:#f3ebe8;--line:#e6dcd9;--foot:#262323}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.85 "Jost","Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.view[hidden]{display:none}
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #f0ebe9}
+.hdr-in{display:flex;align-items:center;gap:24px;max-width:1280px;margin:auto;padding:12px max(4vw,16px)}
+.badge{flex:none;width:62px;height:62px;border-radius:50%;background:var(--blush);display:grid;place-items:center;text-decoration:none;color:var(--rose2);font:400 19px/1 "Noto Serif TC",serif;letter-spacing:.12em}
+.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.nav a{text-decoration:none;font-size:13.5px;letter-spacing:.14em;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-color:var(--rose)}
+.nav .cta a{color:var(--rose2)}
+.dd{position:relative}
+.ddb{display:inline-block;text-decoration:none;border-bottom:1px solid transparent;padding:6px 22px 6px 0;font:inherit;font-size:13.5px;letter-spacing:.14em;color:var(--ink2);cursor:pointer;position:relative}
+.ddb::after{content:"";position:absolute;right:2px;top:50%;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+.ddb.cur,.ddb:hover{border-color:var(--rose)}
+.sub{display:none;position:absolute;left:-18px;top:100%;min-width:190px;list-style:none;margin:0;padding:12px 18px;background:#fff;border:1px solid #f0ebe9;box-shadow:0 10px 30px rgba(60,40,35,.08)}
+.sub a{display:block;padding:8px 0;white-space:nowrap}
+.dd:hover .sub,.dd.open .sub,.dd:focus-within .sub{display:block}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font:inherit;color:var(--ink2);cursor:pointer}
+@media(max-width:980px){.dd{text-align:center}.dd:hover .sub,.dd:focus-within .sub{display:none}.dd.open .sub{display:block}.sub{position:static;box-shadow:none;border:0;padding:6px 0;margin:4px auto 6px;text-align:center;min-width:0;width:min(280px,80vw);background:var(--blush);border-radius:14px}.sub a{font-size:14px!important;color:var(--ink)}.ddb{display:inline-block;padding:10px 18px 10px 0;font-size:15px}.ddb::after{right:0}.dd.open .ddb::after{transform:translateY(-20%) rotate(225deg)}.burger{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:center;padding:14px 0 22px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{display:block;padding:10px;font-size:15px}}
+/* hero collage */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;height:min(78vh,720px);min-height:460px;background:#111}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,20,18,.55))}
+.hero-t{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,6vh,64px);text-align:center;color:#fff;padding:0 16px}
+.hero h1{margin:0;font:300 clamp(40px,7vw,76px)/1 "Jost",sans-serif;letter-spacing:-.03em;text-transform:lowercase}
+.hero p{margin:18px auto 0;max-width:46em;font:400 13px/1.8 "Noto Sans TC",sans-serif;letter-spacing:.36em}
+@media(max-width:700px){.hero{grid-template-columns:1fr 1fr;height:72vh}.hero img:nth-of-type(3){display:none}.hero p{letter-spacing:.2em}}
+/* page banner (sub pages) */
+.banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--foot);color:#fff;min-height:520px}
+.banner img{width:100%;height:100%;object-fit:cover;max-height:640px}
+.banner img.contain,.card img.contain{object-fit:contain;background:#f3ece4}
+.banner-t{align-self:center;padding:56px max(5vw,20px)}
+.banner h1{margin:0;font:300 clamp(40px,5.5vw,64px)/1.02 "Jost",sans-serif;letter-spacing:-.03em;text-transform:lowercase}
+.banner h1 + .zh{margin:16px 0 26px;font:400 22px/1.5 "Noto Sans TC";letter-spacing:.18em;color:var(--rose)}
+.banner ul{list-style:none;padding:0;margin:0 0 30px}
+.banner li{font:400 13px/2.3 "Noto Sans TC";letter-spacing:.3em}
+@media(max-width:760px){.banner{grid-template-columns:1fr}.banner img{max-height:420px}}
+/* type */
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.white{background:var(--paper)}
+.blush{background:var(--blush)}
+.col{max-width:680px;margin:auto}
+.wide{max-width:1180px;margin:auto}
+.en{display:block;font:400 clamp(34px,4.4vw,46px)/1 "Bebas Neue",sans-serif;letter-spacing:-.01em;color:var(--rose)}
+h2{margin:0 0 26px;font:500 clamp(24px,2.6vw,30px)/1.35 "Noto Sans TC",sans-serif;color:var(--rose2);letter-spacing:.12em;text-wrap:balance}
+h2 .en{margin-bottom:8px}
+h3{margin:0 0 6px;font:400 13px/1.9 "Noto Sans TC",sans-serif;letter-spacing:.32em;color:var(--ink2)}
+p{margin:0 0 1.1em}
+.lead{font-size:19px;color:var(--ink2)}
+.center{text-align:center}
+.poem{white-space:pre-line}
+hr.rule{border:0;border-top:1px solid var(--line);max-width:680px;margin:0 auto}
+.btn{display:inline-block;border:1px solid currentColor;padding:13px 30px;border-radius:999px;text-decoration:none;font:400 13px/1 "Noto Sans TC";letter-spacing:.28em;color:var(--ink2);transition:background .3s,color .3s}
+.btn:hover{background:var(--ink2);color:#fff}
+.btn.light{color:#fff}.btn.light:hover{background:#fff;color:var(--ink2)}
+.btn:focus-visible,.nav a:focus-visible,.burger:focus-visible,summary:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
+/* split: photo + notes (reference "fun facts") */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;max-width:1080px;margin:auto}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split.rev>img{order:2}
+.notes{text-align:right}
+.notes .n{margin:0 0 28px}
+.notes .caps{font:400 14px/1.9 "Noto Sans TC";letter-spacing:.3em;color:var(--ink2)}
+.notes .soft{color:var(--rose2)}
+.notes small{display:block;margin-top:4px;font-size:12.5px;letter-spacing:.24em;color:#9b908c}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split.rev>img{order:0}.notes{text-align:left}}
+.big{font:400 clamp(44px,7vw,84px)/.95 "Bebas Neue",sans-serif;color:var(--rose);text-align:right;margin:0}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{text-decoration:none;display:block;background:#fff}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .4s}
+.card:hover img{opacity:.86}
+.card .ct{padding:20px 4px 6px}
+.card .ct span{display:block;font:400 26px/1 "Bebas Neue";color:var(--rose)}
+.card .ct b{display:block;font:500 17px/1.5 "Noto Sans TC";letter-spacing:.1em;color:var(--ink2);margin:6px 0}
+.card .ct p{font-size:15px;line-height:1.7;margin:0}
+/* 5W */
+.w5{display:grid;gap:0;border-top:1px solid var(--line)}
+.w5 div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.w5 dt{font:400 30px/1 "Bebas Neue";color:var(--rose)}
+.w5 dt small{display:block;font:400 13px/1.6 "Noto Sans TC";letter-spacing:.2em;color:var(--ink2);margin-top:6px}
+.w5 dd{margin:0}
+@media(max-width:560px){.w5 div{grid-template-columns:1fr;gap:6px}}
+/* lists */
+.moon{list-style:none;padding:0;margin:0}
+.moon li{padding:12px 0 12px 34px;border-bottom:1px dashed var(--line);position:relative}
+.moon li::before{content:"☾";position:absolute;left:4px;top:11px;color:var(--rose2)}
+.items{counter-reset:i;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:34px 40px}
+.items div{counter-increment:i}
+.items div::before{content:counter(i,decimal-leading-zero);display:block;font:400 34px/1 "Bebas Neue";color:var(--rose);margin-bottom:8px}
+.items b{display:block;font:500 17px/1.5 "Noto Sans TC";color:var(--ink2);letter-spacing:.08em;margin-bottom:6px}
+.items p{font-size:15.5px;line-height:1.8;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;padding:0;margin:0}
+.tags li{border:1px solid var(--rose);color:var(--rose2);border-radius:999px;padding:6px 16px;font-size:14px;letter-spacing:.12em}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px}
+.quotes figure{margin:0;background:#fff;padding:30px 28px}
+.quotes h3{color:var(--rose2)}
+.quotes blockquote{margin:10px 0 0;font-size:15.5px;line-height:1.85}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;position:relative;font-weight:400;color:var(--ink2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font:300 24px/1 "Jost";color:var(--rose2)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 16px;margin:0;font-size:15.5px}
+/* cta band */
+.ctab{background:#a37d77;color:#fff;text-align:center}
+.ctab .en{color:#f3e4e0}
+.ctab h2{color:#fff}
+.ctab ul{list-style:none;padding:0;margin:0 auto 34px;max-width:560px}
+.ctab li{font:400 14px/2.4 "Noto Sans TC";letter-spacing:.24em}
+/* posts */
+.posts{display:grid;gap:0;border-top:1px solid var(--line)}
+.post{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.post span{font:400 12.5px/1.6 "Noto Sans TC";letter-spacing:.24em;color:var(--rose2)}
+.post b{font:400 18px/1.6 "Noto Sans TC";color:var(--ink2);letter-spacing:.04em}
+.post i{font:300 italic 14px "Jost";color:#9b908c}
+.post:hover b{color:var(--rose2)}
+@media(max-width:640px){.post{grid-template-columns:1fr;gap:4px}}
+/* footer */
+.ftr{background:var(--foot);color:#d9d2cf;padding:64px max(5vw,18px) 36px}
+.ftr-in{max-width:1080px;margin:auto;text-align:center}
+.icons{display:flex;justify-content:center;gap:14px;margin-top:6px}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #5a5250!important;transition:border-color .3s,background .3s}
+.ico svg{width:20px;height:20px;fill:none;stroke:#d9d2cf;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ico svg .f{fill:#d9d2cf;stroke:none}
+.ico svg .t{stroke-width:1.1}
+.ico:hover{border-color:var(--rose)!important;background:#332d2b}
+.ico:hover svg{stroke:#fff}.ico:hover svg .f{fill:#fff}
+.ico:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.ftr a{color:#d9d2cf;text-decoration:none;font-size:14.5px;border-bottom:1px solid #5a5250}
+.ftr a:hover{color:#fff}
+.ftr ul{list-style:none;padding:0;margin:0;line-height:2.3}
+.mark{text-align:center}
+.mark b{display:block;font:300 clamp(34px,4vw,46px)/1 "Jost";letter-spacing:.04em;color:#fff;text-transform:lowercase}
+.mark span{display:block;margin:10px 0 18px;font:400 15px "Noto Serif TC",serif;letter-spacing:.5em;color:var(--rose)}
+.mark p{font-size:13px;line-height:1.9;color:#a99f9b}
+.ftr .r{text-align:right}
+.copy{max-width:1080px;margin:42px auto 0;padding-top:20px;border-top:1px solid #3d3634;font-size:12.5px;color:#8f8582;text-align:center;letter-spacing:.12em}
+
+.fade{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* blog */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px}
+.chip{font:inherit;font-size:14px;letter-spacing:.14em;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.chip.on,.chip:hover{border-color:var(--rose2);color:var(--rose2)}
+.chip:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.pcard{display:block;text-decoration:none;background:#fff}
+.pcard[hidden]{display:none}
+.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .4s}
+.pcard:hover img{opacity:.86}
+.pcard div{padding:18px 20px 24px}
+.pcard span{display:block;font-size:12.5px;letter-spacing:.2em;color:var(--rose2)}
+.pcard b{display:block;margin:8px 0;font:500 17px/1.6 "Noto Sans TC";color:var(--ink2);letter-spacing:.04em}
+.pcard p{margin:0;font-size:14.5px;line-height:1.75}
+.phead{background:var(--paper);padding:clamp(40px,6vw,80px) max(5vw,18px) 34px;text-align:center}
+.phead h1{margin:14px 0 0;font:500 clamp(26px,3.4vw,38px)/1.45 "Noto Sans TC",sans-serif;color:var(--ink2);letter-spacing:.06em;text-wrap:balance}
+.pmeta{display:block;font-size:13px;letter-spacing:.28em;color:var(--rose2)}
+.back{display:inline-block;margin-bottom:22px;font-size:13.5px;letter-spacing:.16em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.pcover{background:var(--paper);padding:0 max(5vw,18px)}
+.pcover img{max-width:760px;width:100%;max-height:560px;object-fit:cover;margin:auto}
+.prose{font-size:17px;line-height:2}
+.prose h2{margin:2.2em 0 .8em;font-size:clamp(20px,2.2vw,24px)}
+.prose p{margin:0 0 1.2em}
+.prose ul{margin:0 0 1.4em;padding-left:1.4em}
+.prose li{margin:.2em 0}
+.prose li::marker{color:var(--rose2)}
+.prose blockquote{margin:1.6em 0;padding:6px 0 6px 22px;border-left:2px solid var(--rose);color:var(--ink2);font-size:18px}
+.prose a{color:var(--rose2)}
+.prose table{border-collapse:collapse;width:100%;margin:0 0 1.6em;font-size:15px;line-height:1.7}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.prose th{font-weight:500;color:var(--rose2);letter-spacing:.08em}
+.scroll{overflow-x:auto}
+
+.ann{display:block;background:var(--rose2);color:#fff;text-align:center;text-decoration:none;font-size:13.5px;letter-spacing:.2em;padding:10px 16px;line-height:1.6}
+.ann u{text-underline-offset:4px}
+.ann:hover{background:#a37d77}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.days div{background:#fff;padding:24px 14px;text-align:center}
+.days span{display:block;font:400 28px/1 "Bebas Neue";color:var(--rose)}
+.days b{display:block;margin-top:10px;font:500 15.5px/1.6 "Noto Sans TC";color:var(--ink2);letter-spacing:.06em}
+@media(max-width:900px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
