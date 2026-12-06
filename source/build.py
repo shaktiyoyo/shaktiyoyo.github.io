@@ -263,7 +263,7 @@ def postcard(pp):
     return f'<a class="pcard" href="{{{{{pp["id"]}}}}}"><img src="img/posts/{pp["cover"]}" alt="" loading="lazy"><div><span>{html.escape(pp["category"])} · {ddate(pp["date"])}</span><b>{html.escape(pp["title"])}</b><p>{html.escape(pp.get("excerpt",""))}</p></div></a>'
 cats = sorted({pp['category'] for pp in POSTS})
 voices = f'''
-{banner('home3.jpg', 'voice of the earth.', '大地之聲・書寫', ['地球女力 Podcast', '更年期智慧', '女性成長'], '收聽與訂閱')}
+{banner('voices.jpg', 'voice of the earth.', '大地之聲・書寫', ['地球女力 Podcast', '更年期智慧', '女性成長'], '收聽與訂閱')}
 {sec('''<h2><span class="en">stories from the soil</span>女人的生命故事</h2>
 <p>這裡收著《地球女力》Podcast 的訪談，以及宥妤關於更年期、身體覺察與女性成長的書寫。每一個故事，都是一塊被溫柔翻土的地，讓我們看見女人在泥濘裡依然綻放的力量。</p>''', 'white')}
 <section class="band"><div class="wide fade"><div class="chips" role="group" aria-label="文章分類"><button class="chip on" data-c="">全部</button>{''.join(f'<button class="chip" data-c="{html.escape(c)}">{html.escape(c)}</button>' for c in cats)}</div>
