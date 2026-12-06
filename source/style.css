@@ -21,22 +21,23 @@ a{color:inherit}
 .nav a:hover,.nav a[aria-current]{border-color:var(--rose)}
 .nav .cta a{color:var(--rose2)}
 .dd{position:relative}
-.ddb{display:inline-block;text-decoration:none;border-bottom:1px solid transparent;padding:6px 22px 6px 0;font:inherit;font-size:13.5px;letter-spacing:.14em;color:var(--ink2);cursor:pointer;position:relative}
+.nav .ddb{display:inline-block;text-decoration:none;border-bottom:1px solid transparent;padding:6px 22px 6px 0;font:inherit;font-size:13.5px;letter-spacing:.14em;color:var(--ink2);cursor:pointer;position:relative}
 .ddb::after{content:"";position:absolute;right:2px;top:50%;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-70%) rotate(45deg)}
 .ddb.cur,.ddb:hover{border-color:var(--rose)}
 .sub{display:none;position:absolute;left:-18px;top:100%;min-width:190px;list-style:none;margin:0;padding:12px 18px;background:#fff;border:1px solid #f0ebe9;box-shadow:0 10px 30px rgba(60,40,35,.08)}
 .sub a{display:block;padding:8px 0;white-space:nowrap}
 .dd:hover .sub,.dd.open .sub,.dd:focus-within .sub{display:block}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font:inherit;color:var(--ink2);cursor:pointer}
-@media(max-width:980px){.dd{text-align:center}.dd:hover .sub,.dd:focus-within .sub{display:none}.dd.open .sub{display:block}.sub{position:static;box-shadow:none;border:0;padding:6px 0;margin:4px auto 6px;text-align:center;min-width:0;width:min(280px,80vw);background:var(--blush);border-radius:14px}.sub a{font-size:14px!important;color:var(--ink)}.ddb{display:inline-block;padding:10px 18px 10px 0;font-size:15px}.ddb::after{right:0}.dd.open .ddb::after{transform:translateY(-20%) rotate(225deg)}.burger{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:center;padding:14px 0 22px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{display:block;padding:10px;font-size:15px}}
+@media(max-width:980px){.dd{text-align:center}.dd:hover .sub,.dd:focus-within .sub{display:none}.dd.open .sub{display:block}.sub{position:static;box-shadow:none;border:0;padding:6px 0;margin:4px auto 6px;text-align:center;min-width:0;width:min(280px,80vw);background:var(--blush);border-radius:14px}.sub a{font-size:14px!important;color:var(--ink)}.nav .ddb{display:inline-block;padding:10px 18px 10px 0;font-size:15px}.ddb::after{right:0}.dd.open .ddb::after{transform:translateY(-20%) rotate(225deg)}.burger{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:center;padding:14px 0 22px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{display:block;padding:10px;font-size:15px}}
 /* hero collage */
 .hero{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;height:min(78vh,720px);min-height:460px;background:#111}
 .hero img{width:100%;height:100%;object-fit:cover}
+.hero img.c{object-position:50% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,20,18,.55))}
 .hero-t{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,6vh,64px);text-align:center;color:#fff;padding:0 16px}
 .hero h1{margin:0;font:300 clamp(40px,7vw,76px)/1 "Jost",sans-serif;letter-spacing:-.03em;text-transform:lowercase}
 .hero p{margin:18px auto 0;max-width:46em;font:400 13px/1.8 "Noto Sans TC",sans-serif;letter-spacing:.36em}
-@media(max-width:700px){.hero{grid-template-columns:1fr 1fr;height:72vh}.hero img:nth-of-type(3){display:none}.hero p{letter-spacing:.2em}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;height:min(78vh,640px)}.hero img{display:none}.hero img.c{display:block}.hero p{letter-spacing:.2em}}
 /* page banner (sub pages) */
 .banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--foot);color:#fff;min-height:520px}
 .banner img{width:100%;height:100%;object-fit:cover;max-height:640px}
@@ -201,3 +202,5 @@ details p{padding:0 0 16px;margin:0;font-size:15.5px}
 .days b{display:block;margin-top:10px;font:500 15.5px/1.6 "Noto Sans TC";color:var(--ink2);letter-spacing:.06em}
 @media(max-width:900px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:600px){.ann .mid{display:none}.ann{letter-spacing:.14em}}

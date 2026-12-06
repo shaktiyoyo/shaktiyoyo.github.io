@@ -2,8 +2,8 @@ import os, re, shutil, html
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = '/tmp/site/dist'
 LINE = 'https://lin.ee/wi5VT50'
-IG = 'https://instagram.com/shaktiyoyo6969'
-FB = 'https://www.facebook.com/share/1DQGegCToj/'
+IG = 'https://www.instagram.com/shaktiyoyo6969/'
+FB = 'https://www.facebook.com/everydayearthwomen'
 YT = 'https://www.youtube.com/@%E8%92%94%E6%97%A5%E5%A4%A7%E5%9C%B0%E5%A5%B3%E4%BA%BA'
 SITE = 'https://shaktiyoyo6969.com/'
 
@@ -62,14 +62,14 @@ CARDS = '''<div class="grid">
 </div>'''
 
 home = f'''
-<section class="hero"><img src="img/home1.jpg" alt="女人圈裡的玫瑰與牌卡"><img src="img/home2.jpg" alt="宥妤擁抱一位女人"><img src="img/home3.jpg" alt="女人們圍坐在牌卡與花瓣之間">
+<section class="hero"><img src="img/hero-l.jpg" alt="牆上的綠葉與光影"><img class="c" src="img/hero-c.jpg" alt="Stephanie 在天空下伸展雙手"><img src="img/hero-leaf2.jpg" alt="牆上的綠葉與光影">
 <div class="hero-t"><h1>everyday earth woman.</h1><p>在日常的土壤裡，蒔下覺知的種子，孕育妳內在的光</p></div></section>
 {sec('''<h2><span class="en">oh hey, woman</span>蒔日的願景</h2>
 <p class="lead">女性的生命，如同大地的四季流轉，是一場永恆的孕育過程。</p>
 <p>女人們都是一塊豐饒的土地。透過「蒔」作，扶育與調頻，找回與身心的連結。</p>
 <p>在這裡，我們不只是修習，而是練習與大地同步呼吸。</p>''', 'white')}
 <hr class="rule">
-<section class="band white"><div class="split fade"><img src="img/yoga.jpg" alt="宥妤在瑜珈墊上合掌">
+<section class="band white"><div class="split fade"><img src="img/about.jpg" alt="宥妤在樹林裡伸展" style="aspect-ratio:2/3;object-position:50% 20%">
 <div><h2><span class="en">i'm stephanie.</span>我是宥妤</h2>
 <p>三個孩子的母親，也是女性生命週期的身體覺察陪伴者。</p>
 <p>女性的一生不只有「產後」需要修復。四十歲以後，身體開始用另一種方式說話。</p>
@@ -325,7 +325,7 @@ def header(link, cur):
     labs = {i: lab for i, f, lab, t in PAGES}
     sub = ''.join(a(i, labs[i]) for i in SERV)
     nav = a('home', labs['home']) + f'<li class="dd"><a class="ddb" href="{link("services")}"{" aria-current=page" if cur == "services" else ""}>服務與課程</a><ul class="sub">{sub}</ul></li>' + a('voices', labs['voices']) + a('join', labs['join'])
-    bar = f'<a class="ann" href="{link("breath7")}">七天覺知呼吸 ・ 給今年所有的姊妹們 ・ <u>立即領取</u></a>'
+    bar = f'<a class="ann" href="{link("breath7")}">七天覺知呼吸<span class="mid"> ・ 給今年所有的姊妹們</span> ・ <u>立即領取</u></a>'
     return bar + f'''<header class="hdr"><div class="hdr-in"><a class="badge" href="{link('home')}" aria-label="蒔日大地女人 首頁">蒔日</a>
 <button class="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>
 <ul class="nav" id="nav">{nav}<li class="cta"><a href="{LINE}" target="_blank" rel="noopener">預約・LINE</a></li></ul></div></header>'''
